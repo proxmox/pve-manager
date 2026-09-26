@@ -122,6 +122,7 @@ Ext.define('PVE.panel.BackupAdvancedOptions', {
             startColumn: {
                 xtype: 'pmxDisplayEditField',
                 vtype: 'ConfigId',
+                maxLength: 50,
                 fieldLabel: gettext('Job ID'),
                 emptyText: gettext('Autogenerate'),
                 name: 'id',
