@@ -93,7 +93,7 @@ Ext.define('PVE.dc.GroupView', {
                     header: gettext('Users'),
                     sortable: false,
                     dataIndex: 'users',
-                    renderer: Ext.String.htmlEncode,
+                    renderer: (users) => Ext.htmlEncode(users?.replaceAll(',', ', ')),
                     flex: 1,
                 },
             ],
