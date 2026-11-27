@@ -124,6 +124,8 @@ Ext.define('PVE.dc.BackupEdit', {
                     id: 'poolFilter',
                     property: 'pool',
                     value: poolid,
+                    exactMatch: true,
+                    caseSensitive: true,
                 },
             ]);
             vmgrid.selModel.selectAll(true);
