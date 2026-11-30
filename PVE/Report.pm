@@ -169,6 +169,8 @@ my $init_report_cmds = sub {
                 'pvecm status',
                 'cat /etc/pve/corosync.conf 2>/dev/null',
                 'ha-manager status',
+                'cat /etc/pve/ha/resources.cfg',
+                'cat /etc/pve/ha/rules.cfg',
                 'cat /etc/pve/datacenter.cfg',
             ],
         },
