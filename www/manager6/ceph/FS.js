@@ -95,13 +95,26 @@ Ext.define(
                 canCreateFS: function (get) {
                     return get('mdsCount') > 0;
                 },
+                emptyText: function (get) {
+                    let text = Ext.String.format(gettext('No {0} configured.'), 'CephFS');
+                    if (!get('canCreateFS')) {
+                        text += ' ';
+                        // TRANSLATORS: Metadata Server refers to Ceph's MDS.
+                        text += gettext(
+                            'To create a CephFS, at least one Metadata Server must be configured and running.',
+                        );
+                    }
+                    return text;
+                },
             },
         },
 
         items: [
             {
                 xtype: 'grid',
-                emptyText: Ext.String.format(gettext('No {0} configured.'), 'CephFS'),
+                bind: {
+                    emptyText: '{emptyText}',
+                },
                 controller: {
                     xclass: 'Ext.app.ViewController',
 
