@@ -34,7 +34,9 @@ Ext.define('PVE.dc.PoolEdit', {
                         value: '{poolid}',
                     },
                     editConfig: {
-                        regex: /^[^/]+$/,
+                        regex: /^[A-Za-z0-9._-]+$/,
+                        regexText:
+                            gettext('Allowed characters') + ": 'A-Z', 'a-z', '0-9', '.', '-', '_'",
                     },
                     name: 'poolid',
                     allowBlank: false,
