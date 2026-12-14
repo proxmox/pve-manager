@@ -41,6 +41,14 @@ Ext.define('PVE.form.DiskStorageSelector', {
         var hdfilesel = me.getComponent('hdimage');
         var hdsizesel = me.getComponent('disksize');
 
+        // a selection made while disabled (e.g. by auto-select on store load) should not enable the
+        // other fields
+        if (value && f.isDisabled()) {
+            me.storageChangeDeferred = true;
+            return;
+        }
+        me.storageChangeDeferred = false;
+
         // initial store load, and reset/deletion of the storage
         if (!value) {
             hdfilesel.setDisabled(true);
@@ -149,6 +157,11 @@ Ext.define('PVE.form.DiskStorageSelector', {
                     change: {
                         fn: me.changeStorage,
                         scope: me,
+                    },
+                    enable: function (f) {
+                        if (me.storageChangeDeferred) {
+                            me.changeStorage(f, f.getValue());
+                        }
                     },
                 },
             },
